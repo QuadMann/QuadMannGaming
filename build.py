@@ -91,14 +91,15 @@ qs_details = {
  'Nintendo Switch 2 Profiles':'Includes left and right stick setups, Mario Kart World, Super Smash Bros, GoldenEye 007, 1080, Banjo-Kazooie, Mario 64, FIFA and penalty kicks. My Switch 2 setup uses a PlayStation-style profile through an adapter; two buttons are swapped, so check the mappings before use.'
 }
 for group in qs_groups:
- qs += '<section class="section"><div class="section-heading"><div><p class="eyebrow">CONTROLLER PROFILES</p><h2>'+esc(group)+'</h2></div></div><div class="brand-grid">'
+ qs += '<section class="section qs-directory-section"><div class="section-heading"><div><p class="eyebrow">CONTROLLER PROFILES</p><h2>'+esc(group)+'</h2></div></div><div class="brand-grid">'
  for p in qs_profiles:
   if p['group'] != group: continue
-  description = qs_details.get(p['name'], 'Open this QuadStick controller configuration in Google Sheets.')
+  description = qs_details.get(p['name'], '')
   thumbnail = qs_thumbnails.get(p['name'])
   artwork = pic(f'qs-profiles/{thumbnail}', '', 'qs-thumbnail') if thumbnail else ''
   qs += (
-   f'<article class="brand-card">{artwork}<h3>{esc(p["name"])}</h3><p>{esc(description)}</p>'
+   f'<article class="brand-card qs-profile-card">{artwork}<h3>{esc(p["name"])}</h3>'
+   + (f'<p>{esc(description)}</p>' if description else '')
    f'<a class="button secondary" href="{esc(p["url"])}" target="_blank" rel="noopener noreferrer" '
    f'aria-label="Open {esc(p["name"])} QuadStick spreadsheet in a new tab">'
    'View QuadStick Spreadsheet <span aria-hidden="true">↗</span></a></article>'
