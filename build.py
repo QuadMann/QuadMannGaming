@@ -139,6 +139,24 @@ for name, image, alt, description, url, store in setup_products:
 buy += ('</div><p class="qs-setup-guide">'
         '<a class="text-link" href="https://quadstick.s3.amazonaws.com/documents/user_manual/um/connecting_to_consoles_and_pcs.htm">'
         'QuadStick Console &amp; PC Connection Guide</a></p></section>')
+buy += ('<section class="section qmp-settings" aria-labelledby="qmp-heading">'
+        '<h2 id="qmp-heading">My QuadStick Manager (QMP) Settings</h2>'
+        '<div class="qmp-grid">')
+qmp_screenshots = [
+ ('Joystick Settings', 'qmp-joystick.png', 1359, 949,
+  'QuadStick Manager controls for joystick range of motion and sensitivity'),
+ ('Miscellaneous Settings', 'qmp-misc.png', 1791, 945,
+  'QuadStick Manager settings for sip and puff thresholds, mouse speed, D-pad, Bluetooth, and USB'),
+]
+for heading, filename, width, height, alt in qmp_screenshots:
+ path = f'/assets/quadstick-setup/{filename}'
+ buy += (
+  f'<a class="qmp-preview" href="{path}" data-image-preview="{esc(heading)}" '
+  f'aria-label="Expand {esc(heading)}">'
+  f'<img src="{path}" alt="{esc(alt)}" width="{width}" height="{height}" loading="lazy" decoding="async">'
+  f'<span>{esc(heading)}</span></a>'
+ )
+buy += '</div></section>'
 buy += f'''<section class="split qs-shop" aria-labelledby="qs-shop-heading">
 <div class="device-image">{pic('quadstick', 'Front view of the QuadStick mouth-operated controller')}</div>
 <div><h2 id="qs-shop-heading">Find the setup that fits you.</h2>

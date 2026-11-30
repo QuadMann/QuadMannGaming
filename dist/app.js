@@ -13,6 +13,29 @@ document.querySelectorAll('[data-gallery]').forEach(button=>button.addEventListe
 document.querySelector('#prev-photo').addEventListener('click',()=>showPhoto(photo-1));
 document.querySelector('#next-photo').addEventListener('click',()=>showPhoto(photo+1));
 dialog.addEventListener('keydown',e=>{if(!galleryControls.hidden&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();showPhoto(photo+(e.key==='ArrowLeft'?-1:1))}});
+document.querySelectorAll('[data-image-preview]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    dialog.classList.remove('short-video');
+    title.textContent = link.dataset.imagePreview;
+    galleryControls.hidden = true;
+
+    const img = document.createElement('img');
+    img.src = link.href;
+    img.alt = link.querySelector('img').alt;
+    const original = document.createElement('a');
+    original.href = link.href;
+    original.className = 'text-link';
+    original.target = '_blank';
+    original.rel = 'noopener';
+    original.textContent = 'Open original image';
+    const actions = document.createElement('p');
+    actions.append(original);
+    content.replaceChildren(img, actions);
+    openDialog(link);
+  });
+});
 const filters=[...document.querySelectorAll('[data-filter]')],sort=document.querySelector('#clip-sort');
 let category='All Games';
 function filterClips(){let count=0;document.querySelectorAll('#clip-grid .video-card').forEach(card=>{const show=(category==='All Games'||card.dataset.game===category)&&(sort.value==='all'||card.dataset.popular==='true');card.hidden=!show;if(show)count++});document.querySelector('#clip-count').textContent=`${count} ${count===1?'video':'videos'} to explore`;document.querySelector('#clip-empty').hidden=count>0;filters.forEach(b=>{const active=b.dataset.filter===category;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))})}
