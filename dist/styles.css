@@ -48,23 +48,93 @@ dialog{background:#2d1643;border-color:#bd86df}dialog button{background:#54306d;
 @media(max-width:420px){.site-header>.brand{--logo-height:48px;gap:8px}.site-header{gap:8px}.menu-toggle{gap:8px;padding:10px}}
 @media(max-width:350px){.site-header>.brand{--logo-height:40px;gap:6px}}
 
+.qs-directory .page-intro {
+  padding-block: 26px 18px;
+}
+.qs-directory .page-intro h1 {
+  margin-bottom: 12px;
+}
+.qs-directory .page-intro .eyebrow {
+  margin-bottom: 8px;
+}
+.qs-directory .qs-copy-section {
+  padding-block: 14px 4px;
+}
+.qs-copy-section .buy-note {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 0;
+}
+.qs-copy-section .buy-note h2 {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+.qs-directory .qs-directory-section {
+  padding-block: 14px 8px;
+}
+.qs-directory-section .section-heading {
+  margin-bottom: 10px;
+}
+.qs-directory-section .section-heading h2 {
+  font-size: clamp(26px, 3vw, 36px);
+}
+.qs-directory-section .brand-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 0;
+}
+.qs-directory-section .qs-profile-card {
+  padding: clamp(7px, 1.2vw, 14px);
+  gap: 7px;
+}
 .qs-thumbnail {
-  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: contain;
   background: #160d20;
-  border-radius: 8px;
-  margin-bottom: 12px;
+  border-radius: 6px;
 }
-
-/* Compact QuadStick spreadsheet directory without altering other pages. */
-.qs-directory-section{padding-top:18px;padding-bottom:14px}
-.qs-directory-section .section-heading{margin-bottom:0}
-.qs-directory-section .brand-grid{gap:14px;margin-top:14px}
-.qs-directory-section .qs-profile-card{padding:18px;gap:8px}
-.qs-directory-section .qs-profile-card .qs-thumbnail{margin-bottom:3px}
-.qs-directory-section .qs-profile-card h3{font-size:29px;line-height:1.12;margin:2px 0 8px}
-.qs-directory-section .qs-profile-card>p:not(.eyebrow){margin:0 0 12px;line-height:1.45}
-.qs-directory-section .qs-profile-card .button{margin-top:auto}
-@media(max-width:620px){.qs-directory-section{padding-top:12px;padding-bottom:10px}.qs-directory-section .brand-grid{gap:12px;margin-top:12px}.qs-directory-section .qs-profile-card{padding:16px}.qs-directory-section .qs-profile-card h3{font-size:30px}}
+.qs-directory-section .qs-profile-card h3 {
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.12;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.qs-profile-card .qs-spreadsheet-link {
+  min-height: 36px;
+  max-width: 100%;
+  padding: 5px 8px;
+  border-color: #ffda57;
+  border-radius: 999px;
+  background: #ffda57;
+  color: #241500;
+  font-size: .8125rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.qs-profile-card .qs-spreadsheet-link:hover {
+  background: #ffe58b;
+}
+.qs-profile-card .qs-spreadsheet-link:focus-visible {
+  outline-offset: 2px;
+}
+.qs-directory .closing {
+  margin-block: 12px 28px;
+  padding: 16px;
+  gap: 12px;
+}
+@media (max-width: 319px) {
+  .qs-directory-section .brand-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 700px) {
+  .qs-directory-section .brand-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .qs-directory-section .brand-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
