@@ -72,6 +72,7 @@ qs_thumbnails = {
  'GTA 6': 'gta-6',
  'GTA 5': 'gta-5',
  'Call of Duty': 'call-of-duty',
+ 'Fortnite': 'fortnite',
  'Battlefield 6': 'battlefield-6',
  'Arc Raiders': 'arc-raiders',
  'Halo': 'halo',
