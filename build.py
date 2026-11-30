@@ -101,7 +101,51 @@ for group in qs_groups:
  qs += '</div></section>'
 qs += cta() + '</div>'
 
-buy=intro('WHERE TO BUY A QUADSTICK','The controller that helped<br><em>me compete again.</em>','A thank-you to the people who made this way of playing possible.')+f'''<section class="split dedication"><div><p class="eyebrow">TO THE PEOPLE BEHIND QUADSTICK</p><h2>Thank you for opening<br>up the game.</h2><p>The QuadStick has made a real difference in my life. It gave me a way to get back into gaming, compete with my friends, and enjoy experiences I had been missing.</p><p>I’m grateful to the designers, engineers, and everyone who has helped make this controller possible. The thought and work behind it have opened up opportunities for players like me.</p><p>If you’d like to learn more about the controller or explore buying one, visit the official QuadStick website.</p>{button('Explore QuadStick','https://www.quadstick.com/')}</div><div class="device-image">{pic('quadstick','QuadStick mouth-operated game controller')}<span class="photo-label">SMALL INPUTS. BIG POSSIBILITIES.</span></div></section><aside class="buy-note"><h2>Find the setup that fits you.</h2><p>The official QuadStick website has current models, prices, compatibility details, mounting options, availability, and support.</p><a class="text-link" href="https://www.quadstick.com/">Go to QuadStick.com ↗</a></aside><section class="section" id="my-quadstick-setup" aria-labelledby="my-quadstick-setup-heading"><div class="section-heading"><div><p class="eyebrow">MY PERSONAL GAMING SETUP</p><h2 id="my-quadstick-setup-heading">My QuadStick Setup</h2></div></div><p class="lead">Here is the QuadStick hardware and the accessories I use to play games entirely with my mouth.</p><div class="brand-grid"><article class="brand-card"><p class="eyebrow">CONTROLLER</p><h3>QuadStick FPS with Bluetooth</h3><p>I use the QuadStick FPS model with Bluetooth capabilities and the narrow four-hole mouthpiece.</p></article><article class="brand-card"><p class="eyebrow">MOUNTING</p><h3>My Mounting Arm Kits</h3><p>My setup includes both the Articulated Mounting Arm Kit and the Flexible Mounting Arm Kit.</p></article><article class="brand-card"><p class="eyebrow">XBOX &amp; PC CONNECTION</p><h3>Brook Super Converter</h3><p>I use a Brook Super Converter (PS3/PS4 to Xbox One) to connect my QuadStick to my Xbox. I also use that same adapter with my PC so it recognizes the QuadStick as an Xbox-style controller rather than a mouse.</p><p><a class="text-link" href="https://www.quadstick.com/shop/brook-super-converter-ps3ps4-to-xbox-one" target="_blank" rel="noopener noreferrer">Brook Super Converter — Xbox Adapter ↗</a></p></article><article class="brand-card"><p class="eyebrow">COMPATIBILITY GUIDE</p><h3>Connecting to Consoles &amp; PCs</h3><p>Different systems can require different adapters or connections. Check the QuadStick connection guide to find what works with your particular setup.</p><p><a class="text-link" href="http://quadstick.s3.amazonaws.com/documents/user_manual/um/connecting_to_consoles_and_pcs.htm" target="_blank" rel="noopener noreferrer">QuadStick Console &amp; PC Connection Guide ↗</a></p></article></div></section><section class="section" aria-labelledby="spare-parts-heading"><div class="section-heading"><div><p class="eyebrow">USEFUL EXTRAS</p><h2 id="spare-parts-heading">Spare Mouthpieces &amp; Filters</h2></div></div><p>It's always helpful to have spare mouthpieces and filters on hand. These are the accessory pages I recommend checking:</p><div class="brand-grid"><article class="brand-card"><p class="eyebrow">REPLACEMENT FILTERS</p><h3>Hydrophobic Syringe Filters</h3><p>Replacement PTFE hydrophobic filters from the QuadStick shop.</p><a class="text-link" href="https://www.quadstick.com/shop/ptfe-hydrophoic-syringe-filter-for-singleton" target="_blank" rel="noopener noreferrer">Shop Replacement QuadStick Filters ↗</a></article><article class="brand-card"><p class="eyebrow">REPLACEMENT MOUTHPIECES</p><h3>Extra Mouthpieces</h3><p>Spare QuadStick mouthpieces to keep your setup ready for gaming.</p><a class="text-link" href="https://www.quadstick.com/shop/extra-mouthpieces" target="_blank" rel="noopener noreferrer">Shop Extra QuadStick Mouthpieces ↗</a></article></div></section>{cta()}'''
+setup_products = [
+ ('QuadStick FPS Game Controller', 'fps', 'QuadStick FPS mouth-operated controller',
+  'I use the QuadStick FPS with Bluetooth and a narrow four-hole mouthpiece.',
+  'https://www.quadstick.com/shop/quadstick-fps-game-controller', 'QuadStick'),
+ ('Flexible Mounting Arm Kit', 'flexible-arm', 'Flexible mounting arm kit and clamp',
+  'A flexible arm with a clamp for mounting to a table or wheelchair tubing.',
+  'https://www.quadstick.com/shop/flexible-arm-kit', 'QuadStick'),
+ ('Articulated Mounting Arm Kit', 'articulated-arm', 'Articulated mounting arm kit and clamp',
+  'A two-section arm with hinged joints and a clamp for a table or wheelchair tubing.',
+  'https://www.quadstick.com/shop/articulated-mounting-arm-kit', 'QuadStick'),
+ ('Brook Wingman XB 2', 'wingman-xb2', 'Brook Wingman XB 2 USB adapter',
+  'This is the adapter I use in my Xbox setup. I also use it on my PC so the QuadStick shows up as an Xbox controller instead of a keyboard and mouse. Brook lists the XB 2 for Xbox 360, original Xbox, and PC.',
+  'https://www.amazon.com/dp/B0CQS8WP3L', 'Amazon'),
+ ('Brook Wingman XE 2', 'wingman-xe2', 'Brook Wingman XE 2 USB adapter',
+  'I use this adapter with a PlayStation-style QuadStick profile on my Nintendo Switch. Two buttons are swapped in my setup.',
+  'https://www.amazon.com/dp/B0CQYKP4L1?linkCode=sl1&tag=quad08-20&linkId=ad7a7564f3f355f695f4a5ae4bdbcbe2&language=en_US&ref_=as_li_ss_tl', 'Amazon'),
+ ('Extra Mouthpieces', 'mouthpieces', 'QuadStick replacement mouthpiece',
+  'Extra QuadStick mouthpieces to keep as spares.',
+  'https://www.quadstick.com/shop/extra-mouthpieces', 'QuadStick'),
+ ('Hydrophobic Syringe Filters', 'filters', 'QuadStick PTFE hydrophobic syringe filter',
+  'Spare PTFE hydrophobic filters from the QuadStick shop.',
+  'https://www.quadstick.com/shop/ptfe-hydrophoic-syringe-filter-for-singleton', 'QuadStick'),
+]
+buy = intro('WHERE TO BUY A QUADSTICK', 'My <em>QuadStick Setup.</em>',
+            'Here’s the controller, mounting hardware, and adapters I use to play games entirely with my mouth.')
+buy += '<section id="my-quadstick-setup" class="section qs-setup" aria-label="My QuadStick equipment"><div class="brand-grid">'
+for name, image, alt, description, url, store in setup_products:
+ rel = 'noopener noreferrer sponsored' if 'tag=quad08-20' in url else 'noopener noreferrer'
+ buy += (
+  f'<article class="brand-card qs-setup-card">'
+  f'{pic(f"quadstick-setup/{image}", alt, "qs-setup-photo")}'
+  f'<h2>{esc(name)}</h2><p>{esc(description)}</p>'
+  f'<a class="button qs-setup-link" href="{esc(url)}" target="_blank" rel="{rel}" '
+  f'aria-label="View {esc(name)} on {store}">View on {store}</a></article>'
+ )
+buy += ('</div><p class="qs-setup-guide">'
+        '<a class="text-link" href="https://quadstick.s3.amazonaws.com/documents/user_manual/um/connecting_to_consoles_and_pcs.htm">'
+        'QuadStick Console &amp; PC Connection Guide</a></p></section>')
+buy += f'''<section class="split qs-shop" aria-labelledby="qs-shop-heading">
+<div class="device-image">{pic('quadstick', 'Front view of the QuadStick mouth-operated controller')}</div>
+<div><h2 id="qs-shop-heading">Find the setup that fits you.</h2>
+<p>The official QuadStick site has controller models, pricing, mounting options, compatibility details, and support.</p>
+<p>The QuadStick helped me get back into gaming with my friends. I’m grateful to the people who made it possible.</p>
+<a class="button secondary" href="https://www.quadstick.com/">Visit QuadStick.com</a></div></section>'''
+buy += cta()
 contact=intro('CONTACT ME','Let’s talk<br><em>gaming.</em>','Want to talk gaming, ask about my setup, or connect? Send me an email or find me on social.')+f'''<section class="contact-layout"><div class="contact-main"><p class="eyebrow">SAY HELLO</p><h2>My inbox is open.</h2><a class="email-link" href="mailto:cjsmann092@gmail.com">cjsmann092@gmail.com <span aria-hidden="true">↗</span></a><div class="discord"><div><p class="eyebrow">DISCORD USERNAME</p><strong>quadmann</strong></div><button class="button secondary" id="copy-discord">Copy username</button><span id="copy-status" role="status"></span></div></div><div class="social-list">'''+''.join(f'<a href="{url}"><span class="social-initial" aria-hidden="true">{name[0]}</span><div><h2>{name}</h2><p>@QuadMannGaming</p></div><span aria-hidden="true">↗</span></a>' for name,url in socials)+'</div></section><div class="contact-photo">'+pic('gaming-scene','QuadMann smiling in a colorful gaming scene')+'</div>'
 
 style=intro('MY STYLE','Good games.<br><em>Great shirts.</em>', 'Gaming isn’t the only place I like to bring some personality. I love a good short-sleeve button-down, and a lot of you ask about the shirts I wear in my videos. Here are some of my looks—and where to find them when I can track them down.')

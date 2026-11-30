@@ -138,3 +138,54 @@ dialog{background:#2d1643;border-color:#bd86df}dialog button{background:#54306d;
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+.qs-setup {
+  padding-block: 24px 12px;
+}
+.qs-setup .brand-grid {
+  margin-top: 0;
+}
+.qs-setup .qs-setup-card {
+  padding: clamp(14px, 2vw, 24px);
+}
+.qs-setup-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #f2f0f5;
+  border-radius: 8px;
+}
+.qs-setup-card h2 {
+  font-size: clamp(24px, 2.5vw, 35px);
+  margin: 14px 0 8px;
+}
+.qs-setup-card > p:not(.eyebrow) {
+  margin-bottom: 16px;
+}
+.qs-setup-card .qs-setup-link {
+  min-height: 44px;
+  padding: 8px 14px;
+}
+.qs-setup-guide {
+  margin-top: 14px;
+}
+.qs-shop {
+  padding-top: 20px;
+}
+.qs-shop .device-image {
+  min-height: 0;
+  padding: 20px;
+}
+.qs-shop .device-image img {
+  max-height: 285px;
+}
+@media (601px <= width <= 850px) {
+  .qs-setup .brand-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .qs-setup .brand-grid {
+    grid-template-columns: 1fr;
+  }
+}
