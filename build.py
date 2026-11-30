@@ -86,6 +86,8 @@ qs_thumbnails = {
  'Overwatch': 'overwatch',
  'Forza 5': 'forza-5',
  'Hogwarts Legacy': 'hogwarts-legacy',
+ 'Nintendo Switch Profiles': 'nintendo-switch',
+ 'Nintendo Switch 2 Profiles': 'nintendo-switch-2',
 }
 for group in qs_groups:
  qs += '<section class="section qs-directory-section"><div class="section-heading"><h2>'+esc(group)+'</h2></div><div class="brand-grid">'
