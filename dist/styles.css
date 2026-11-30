@@ -47,3 +47,13 @@ dialog{background:#2d1643;border-color:#bd86df}dialog button{background:#54306d;
 @media(max-width:900px){.site-header>.brand{--logo-height:65px}.site-header{gap:12px}}
 @media(max-width:420px){.site-header>.brand{--logo-height:48px;gap:8px}.site-header{gap:8px}.menu-toggle{gap:8px;padding:10px}}
 @media(max-width:350px){.site-header>.brand{--logo-height:40px;gap:6px}}
+
+.qs-thumbnail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #160d20;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}

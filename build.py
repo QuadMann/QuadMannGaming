@@ -67,6 +67,25 @@ qs_profiles = json.loads("[{\"group\":\"Xbox & game profiles\",\"name\":\"Basic 
 qs = intro('MY QS SPREADSHEETS','My QS<br><em>Spreadsheets.</em>','These are the QuadStick controller profiles I use to play video games entirely with my mouth. Browse a game or platform and open the corresponding Google Sheet.')
 qs += '<section class="section"><div class="buy-note"><h2>Make your own copy before editing.</h2><p>Want to customize one of my QuadStick profiles? Open the spreadsheet in Google Sheets, select <strong>File → Make a copy</strong>, and edit your own version. Please don\'t request editing access to my original spreadsheets.</p></div></section>'
 qs_groups = ['Xbox & game profiles','PC','Nintendo Switch','Nintendo Switch 2']
+qs_thumbnails = {
+ 'Basic Xbox FPS Profile': 'xbox-basic',
+ 'GTA 6': 'gta-6',
+ 'GTA 5': 'gta-5',
+ 'Call of Duty': 'call-of-duty',
+ 'Battlefield 6': 'battlefield-6',
+ 'Arc Raiders': 'arc-raiders',
+ 'Halo': 'halo',
+ 'Star Wars Jedi Fallen Order': 'star-wars-jedi-fallen-order',
+ 'Star Wars Jedi Survivor': 'star-wars-jedi-survivor',
+ 'Star Wars Battlefront 2': 'star-wars-battlefront-2',
+ 'Star Wars Squadrons': 'star-wars-squadrons',
+ 'Star Wars Galactic Racer': 'star-wars-galactic-racer',
+ 'FIFA': 'fifa',
+ '007 First Light': '007-first-light',
+ 'Overwatch': 'overwatch',
+ 'Forza 5': 'forza-5',
+ 'Hogwarts Legacy': 'hogwarts-legacy',
+}
 qs_details = {
  'Nintendo Switch Profiles':'Includes left and right stick setups, Mario Kart 8, Super Smash Bros, FIFA and penalty kicks, 007, 1080, Banjo-Kazooie, Mario 64, and Pokémon Snap.',
  'Nintendo Switch 2 Profiles':'Includes left and right stick setups, Mario Kart World, Super Smash Bros, GoldenEye 007, 1080, Banjo-Kazooie, Mario 64, FIFA and penalty kicks. My Switch 2 setup uses a PlayStation-style profile through an adapter; two buttons are swapped, so check the mappings before use.'
@@ -76,7 +95,14 @@ for group in qs_groups:
  for p in qs_profiles:
   if p['group'] != group: continue
   description = qs_details.get(p['name'], 'Open this QuadStick controller configuration in Google Sheets.')
-  qs += '<article class="brand-card"><p class="eyebrow">GOOGLE SHEETS PROFILE</p><h3>'+esc(p['name'])+'</h3><p>'+esc(description)+'</p><a class="button secondary" href="'+esc(p['url'])+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+esc(p['name'])+' QuadStick spreadsheet in a new tab">View QuadStick Spreadsheet <span aria-hidden="true">↗</span></a></article>'
+  thumbnail = qs_thumbnails.get(p['name'])
+  artwork = pic(f'qs-profiles/{thumbnail}', '', 'qs-thumbnail') if thumbnail else ''
+  qs += (
+   f'<article class="brand-card">{artwork}<h3>{esc(p["name"])}</h3><p>{esc(description)}</p>'
+   f'<a class="button secondary" href="{esc(p["url"])}" target="_blank" rel="noopener noreferrer" '
+   f'aria-label="Open {esc(p["name"])} QuadStick spreadsheet in a new tab">'
+   'View QuadStick Spreadsheet <span aria-hidden="true">↗</span></a></article>'
+  )
  qs += '</div></section>'
 qs += cta()
 
