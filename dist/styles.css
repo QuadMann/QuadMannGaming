@@ -57,3 +57,14 @@ dialog{background:#2d1643;border-color:#bd86df}dialog button{background:#54306d;
   border-radius: 8px;
   margin-bottom: 12px;
 }
+
+/* Compact QuadStick spreadsheet directory without altering other pages. */
+.qs-directory-section{padding-top:18px;padding-bottom:14px}
+.qs-directory-section .section-heading{margin-bottom:0}
+.qs-directory-section .brand-grid{gap:14px;margin-top:14px}
+.qs-directory-section .qs-profile-card{padding:18px;gap:8px}
+.qs-directory-section .qs-profile-card .qs-thumbnail{margin-bottom:3px}
+.qs-directory-section .qs-profile-card h3{font-size:29px;line-height:1.12;margin:2px 0 8px}
+.qs-directory-section .qs-profile-card>p:not(.eyebrow){margin:0 0 12px;line-height:1.45}
+.qs-directory-section .qs-profile-card .button{margin-top:auto}
+@media(max-width:620px){.qs-directory-section{padding-top:12px;padding-bottom:10px}.qs-directory-section .brand-grid{gap:12px;margin-top:12px}.qs-directory-section .qs-profile-card{padding:16px}.qs-directory-section .qs-profile-card h3{font-size:30px}}
